@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase News Feed</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 800px; 
+            margin: 50px auto; 
+            padding: 20px;
+        }
+        .hidden { display: none; }
+        input, button, textarea { 
+            margin: 5px 0; 
+            padding: 8px; 
+        }
+        .message { 
+            border: 1px solid #ddd; 
+            padding: 10px; 
+            margin: 10px 0; 
+            border-radius: 5px;
+        }
+        .auth-section, .post-section, .messages-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <h1>Collaborative News Feed</h1>
+
+    <div class="auth-section" id="authSection">
+        <h2>Login / Sign Up</h2>
+        
+        <div id="loginForm">
+            <h3>Login</h3>
+            <input type="email" id="loginEmail" placeholder="Email">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button id="loginBtn">Login</button>
+        </div>
+
+        <div id="signupForm">
+            <h3>Sign Up</h3>
+            <input type="email" id="signupEmail" placeholder="Email">
+            <input type="password" id="signupPassword" placeholder="Password">
+            <button id="signupBtn">Sign Up</button>
+        </div>
+    </div>
+
+    <div id="userInfo" class="hidden">
+        <p>Welcome: <span id="userEmail"></span></p>
+        <button id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="post-section hidden" id="postSection">
+        <h2>Post New Message</h2>
+        <textarea id="messageInput" placeholder="Write your message..." rows="3" style="width: 100%;"></textarea>
+        <button id="postBtn">Post</button>
+    </div>
+
+    <div class="messages-section">
+        <h2>All Messages</h2>
+        <div id="messagesList"></div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
